@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<qualifiedTypeNameHistroy>
+    <fullyQualifiedTypeName name="com.klu.soa.repository.OrderRepository"/>
+    <fullyQualifiedTypeName name="com.klu.soa.service.OrderService"/>
+    <fullyQualifiedTypeName name="com.klu.soa.entity.User"/>
+    <fullyQualifiedTypeName name="com.klu.soa.dto.AuthResponse"/>
+    <fullyQualifiedTypeName name="org.springframework.stereotype.Repository"/>
+</qualifiedTypeNameHistroy>
