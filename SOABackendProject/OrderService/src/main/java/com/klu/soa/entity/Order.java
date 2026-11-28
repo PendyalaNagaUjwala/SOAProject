@@ -34,6 +34,12 @@ public class Order {
 
     private LocalDate expiryDate;
 
+    private Long paymentId;
+
+    private String trackingNumber;
+
+    private String stockReservationId;
+
     public Order() {
     }
 
@@ -107,6 +113,30 @@ public class Order {
 
     public void setExpiryDate(LocalDate expiryDate) {
         this.expiryDate = expiryDate;
+    }
+
+    public Long getPaymentId() {
+        return paymentId;
+    }
+
+    public void setPaymentId(Long paymentId) {
+        this.paymentId = paymentId;
+    }
+
+    public String getTrackingNumber() {
+        return trackingNumber;
+    }
+
+    public void setTrackingNumber(String trackingNumber) {
+        this.trackingNumber = trackingNumber;
+    }
+
+    public String getStockReservationId() {
+        return stockReservationId;
+    }
+
+    public void setStockReservationId(String stockReservationId) {
+        this.stockReservationId = stockReservationId;
     }
 
     public enum OrderStatus {

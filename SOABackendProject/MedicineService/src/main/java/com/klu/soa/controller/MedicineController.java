@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -21,6 +22,7 @@ import com.klu.soa.dto.StockReservationResponse;
 import com.klu.soa.dto.ApiResponse;
 import com.klu.soa.entity.Medicine;
 import com.klu.soa.service.MedicineService;
+import com.klu.soa.security.InternalServiceAuth;
 
 import jakarta.validation.Valid;
 
@@ -29,9 +31,11 @@ import jakarta.validation.Valid;
 public class MedicineController {
 
     private final MedicineService medicineService;
+    private final InternalServiceAuth internalServiceAuth;
 
-    public MedicineController(MedicineService medicineService) {
+    public MedicineController(MedicineService medicineService, InternalServiceAuth internalServiceAuth) {
         this.medicineService = medicineService;
+        this.internalServiceAuth = internalServiceAuth;
     }
 
     @GetMapping
@@ -66,10 +70,24 @@ public class MedicineController {
 
     @PostMapping("/{id}/reserve")
     @Parameter(name = "Authorization", in = ParameterIn.HEADER, description = "Customer JWT token: Bearer <customer-token>", required = true, schema = @Schema(type = "string"))
+    @Parameter(name = "X-Internal-Token", in = ParameterIn.HEADER, description = "Trusted OrderService token", required = true, schema = @Schema(type = "string"))
     public ResponseEntity<ApiResponse<StockReservationResponse>> reserveStock(
-            @PathVariable Long id, @Valid @RequestBody StockReservationRequest request) {
+            @PathVariable Long id, @Valid @RequestBody StockReservationRequest request,
+            @RequestHeader(value = "X-Internal-Token", required = false) String internalToken) {
+        internalServiceAuth.requireValid(internalToken);
         return ResponseEntity.ok(new ApiResponse<>("Medicine stock reserved successfully",
                 medicineService.reserveStock(id, request)));
+    }
+
+    @PostMapping("/{id}/release")
+    @Parameter(name = "Authorization", in = ParameterIn.HEADER, description = "Customer or admin JWT token: Bearer <token>", required = true, schema = @Schema(type = "string"))
+    @Parameter(name = "X-Internal-Token", in = ParameterIn.HEADER, description = "Trusted OrderService token", required = true, schema = @Schema(type = "string"))
+    public ResponseEntity<ApiResponse<StockReservationResponse>> releaseStock(
+            @PathVariable Long id, @Valid @RequestBody StockReservationRequest request,
+            @RequestHeader(value = "X-Internal-Token", required = false) String internalToken) {
+        internalServiceAuth.requireValid(internalToken);
+        return ResponseEntity.ok(new ApiResponse<>("Medicine stock released successfully",
+                medicineService.releaseStock(id, request)));
     }
 
     @DeleteMapping("/{id}")
