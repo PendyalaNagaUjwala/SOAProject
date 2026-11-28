@@ -14,6 +14,7 @@ import com.klu.soa.dto.LoginRequest;
 import com.klu.soa.dto.RecordOrderRequest;
 import com.klu.soa.dto.SignupRequest;
 import com.klu.soa.dto.UpdateOrderStatusRequest;
+import com.klu.soa.dto.UserProfileResponse;
 import com.klu.soa.entity.User;
 import com.klu.soa.entity.UserOrder;
 import com.klu.soa.repository.UserOrderRepository;
@@ -90,6 +91,13 @@ public class UserService {
         return userRepository.findByEmail(email);
     }
 
+    public UserProfileResponse getProfile(String email) {
+        User user = userRepository.findByEmail(email.trim().toLowerCase())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+        return new UserProfileResponse(user.getId(), user.getFullName(), user.getEmail(),
+                user.getPhone(), user.getRole());
+    }
+
     public User createUser(User user) {
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         try {
@@ -99,7 +107,21 @@ public class UserService {
         }
     }
 
-    public User signup(SignupRequest request) {
+    public AuthResponse signup(SignupRequest request) {
+        return createSignupResponse(signupWithRole(request, "CUSTOMER"), "Signup successful");
+    }
+
+    public AuthResponse signupDeliveryPartner(SignupRequest request) {
+        return createSignupResponse(signupWithRole(request, "DELIVERY_PARTNER"),
+                "Delivery partner signup successful");
+    }
+
+    private AuthResponse createSignupResponse(User user, String message) {
+        String token = jwtService.generateToken(user.getEmail(), user.getRole());
+        return new AuthResponse(user.getId(), user.getEmail(), user.getRole(), message, token);
+    }
+
+    private User signupWithRole(SignupRequest request, String role) {
         String email = request.getEmail() == null ? "" : request.getEmail().trim().toLowerCase();
         if (userRepository.findByEmail(email).isPresent()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Email already registered");
@@ -109,7 +131,7 @@ public class UserService {
         user.setFullName(request.getFullName());
         user.setEmail(email);
         user.setPhone(request.getPhone());
-        user.setRole("CUSTOMER");
+        user.setRole(role);
         user.setPassword(passwordEncoder.encode(request.getPassword()));
 
         return userRepository.save(user);

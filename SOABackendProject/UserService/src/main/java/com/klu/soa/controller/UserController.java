@@ -24,6 +24,7 @@ import com.klu.soa.dto.LoginRequest;
 import com.klu.soa.dto.RecordOrderRequest;
 import com.klu.soa.dto.SignupRequest;
 import com.klu.soa.dto.UpdateOrderStatusRequest;
+import com.klu.soa.dto.UserProfileResponse;
 import com.klu.soa.entity.User;
 import com.klu.soa.entity.UserOrder;
 import com.klu.soa.service.UserService;
@@ -42,15 +43,22 @@ public class UserController {
 
     @PostMapping("/signup")
     public ResponseEntity<AuthResponse> signup(@Valid @RequestBody SignupRequest request) {
-        User createdUser = userService.signup(request);
-        AuthResponse response = new AuthResponse(createdUser.getId(), createdUser.getEmail(),
-                createdUser.getRole(), "Signup successful");
-        return new ResponseEntity<>(response, HttpStatus.CREATED);
+        return new ResponseEntity<>(userService.signup(request), HttpStatus.CREATED);
+    }
+
+    @PostMapping("/signup/delivery-partner")
+    public ResponseEntity<AuthResponse> signupDeliveryPartner(@Valid @RequestBody SignupRequest request) {
+        return new ResponseEntity<>(userService.signupDeliveryPartner(request), HttpStatus.CREATED);
     }
 
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         return ResponseEntity.ok(userService.login(request));
+    }
+
+    @GetMapping("/me")
+    public UserProfileResponse getMyProfile(Authentication authentication) {
+        return userService.getProfile(authentication.getName());
     }
 
     @GetMapping("/me/orders")

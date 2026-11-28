@@ -40,7 +40,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         || role == null || role.isBlank()) {
                     throw new IllegalArgumentException("Required claims are missing");
                 }
-                var authorities = List.of(new SimpleGrantedAuthority("ROLE_" + role.toUpperCase(Locale.ROOT)));
+                String normalizedRole = role.trim().toUpperCase(Locale.ROOT);
+                String authority = normalizedRole.startsWith("ROLE_")
+                        ? normalizedRole
+                        : "ROLE_" + normalizedRole;
+                var authorities = List.of(new SimpleGrantedAuthority(authority));
                 SecurityContextHolder.getContext().setAuthentication(
                         new UsernamePasswordAuthenticationToken(claims.getSubject(), null, authorities));
             } catch (RuntimeException ignored) {

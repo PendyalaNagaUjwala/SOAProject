@@ -18,6 +18,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 import com.klu.soa.dto.StockReservationRequest;
 import com.klu.soa.dto.StockReservationResponse;
+import com.klu.soa.dto.StockReleaseRequest;
 import com.klu.soa.dto.ApiResponse;
 import com.klu.soa.entity.Medicine;
 import com.klu.soa.service.MedicineService;
@@ -70,6 +71,13 @@ public class MedicineController {
             @PathVariable Long id, @Valid @RequestBody StockReservationRequest request) {
         return ResponseEntity.ok(new ApiResponse<>("Medicine stock reserved successfully",
                 medicineService.reserveStock(id, request)));
+    }
+
+    @PostMapping("/{id}/release")
+    public ResponseEntity<Void> releaseStock(@PathVariable Long id,
+            @Valid @RequestBody StockReleaseRequest request) {
+        medicineService.releaseStock(id, request);
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")

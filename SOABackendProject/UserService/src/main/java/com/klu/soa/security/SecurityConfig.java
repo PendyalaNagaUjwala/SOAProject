@@ -27,8 +27,10 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/h2-console/**", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**",
-                        "/api/users/signup", "/api/users/login").permitAll()
+                        "/api/users/signup", "/api/users/signup/delivery-partner",
+                        "/api/users/login").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/users/me/orders").hasRole("CUSTOMER")
+                .requestMatchers(HttpMethod.GET, "/api/users/me").hasAnyRole("CUSTOMER", "ADMIN")
                 .requestMatchers(HttpMethod.POST, "/api/users/me/orders").hasRole("CUSTOMER")
                 .requestMatchers(HttpMethod.PATCH, "/api/users/me/orders/{orderId}/status").hasRole("CUSTOMER")
                 .requestMatchers(HttpMethod.GET, "/api/users/customers", "/api/users", "/api/users/{id}", "/api/users/email/{email}").hasRole("ADMIN")

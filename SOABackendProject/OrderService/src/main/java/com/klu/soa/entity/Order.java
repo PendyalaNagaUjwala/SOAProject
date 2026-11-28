@@ -6,7 +6,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "orders")
+@Table(name = "orders", uniqueConstraints = @UniqueConstraint(
+        name = "uk_order_customer_request", columnNames = {"customer_email", "client_request_key"}))
 public class Order {
 
     @Id
@@ -16,6 +17,12 @@ public class Order {
     @NotNull(message = "User id is required")
     private Long userId;
 
+    @Column(name = "customer_email")
+    private String customerEmail;
+
+    @Column(name = "client_request_key")
+    private String clientRequestKey;
+
     @NotNull(message = "Medicine id is required")
     private Long medicineId;
 
@@ -23,8 +30,6 @@ public class Order {
     @Min(value = 1, message = "Quantity must be at least 1")
     private Integer quantity;
 
-    @NotNull(message = "Order total is required")
-    @Positive(message = "Total must be positive")
     private Double totalAmount;
 
     @Enumerated(EnumType.STRING)
@@ -59,6 +64,22 @@ public class Order {
 
     public void setUserId(Long userId) {
         this.userId = userId;
+    }
+
+    public String getCustomerEmail() {
+        return customerEmail;
+    }
+
+    public void setCustomerEmail(String customerEmail) {
+        this.customerEmail = customerEmail;
+    }
+
+    public String getClientRequestKey() {
+        return clientRequestKey;
+    }
+
+    public void setClientRequestKey(String clientRequestKey) {
+        this.clientRequestKey = clientRequestKey;
     }
 
     public Long getMedicineId() {
@@ -110,10 +131,12 @@ public class Order {
     }
 
     public enum OrderStatus {
+        PROCESSING,
         PENDING,
         CONFIRMED,
         SHIPPED,
         DELIVERED,
-        CANCELLED
+        CANCELLED,
+        FAILED
     }
 }

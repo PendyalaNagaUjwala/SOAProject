@@ -1,0 +1,10 @@
+com\klu\soa\ManufacturerServiceApplication.class
+com\klu\soa\controller\ManufacturerController.class
+com\klu\soa\entity\ManufacturerMedicine.class
+com\klu\soa\entity\Manufacturer.class
+com\klu\soa\security\JwtService.class
+com\klu\soa\repository\ManufacturerMedicineRepository.class
+com\klu\soa\security\SecurityConfig.class
+com\klu\soa\repository\ManufacturerRepository.class
+com\klu\soa\service\ManufacturerService.class
+com\klu\soa\security\JwtAuthenticationFilter.class
