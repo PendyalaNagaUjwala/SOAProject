@@ -1,0 +1,10 @@
+.git
+.metadata
+.postman
+postman
+**/target
+**/.mvn/wrapper/maven-wrapper.jar
+.env
+.env.*
+!.env.example
+*.log

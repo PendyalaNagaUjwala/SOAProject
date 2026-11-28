@@ -2,7 +2,9 @@
 <section name="Workbench">
 	<section name="MavenProjectImportWizardPage">
 		<list key="rootDirectory">
+			<item value="C:\Users\ADMIN\OneDrive\Desktop\SOA Project 26-27\SOABackendProject\ManufacturerService"/>
 			<item value="C:\Users\ADMIN\OneDrive\Desktop\SOA Project 26-27\SOABackendProject\DeliveryService"/>
+			<item value="C:\Users\ADMIN\OneDrive\Desktop\SOA Project 26-27\SOABackendProject\PaymentService"/>
 			<item value="C:\Users\ujwal\OneDrive\Desktop\SOA Project 26-27\SOABackendProject"/>
 		</list>
 		<list key="projectNameTemplate">

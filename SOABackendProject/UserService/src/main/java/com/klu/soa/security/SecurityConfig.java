@@ -30,7 +30,7 @@ public class SecurityConfig {
                         "/api/users/signup", "/api/users/signup/delivery-partner",
                         "/api/users/login").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/users/me/orders").hasRole("CUSTOMER")
-                .requestMatchers(HttpMethod.GET, "/api/users/me").hasAnyRole("CUSTOMER", "ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/users/me").hasAnyRole("CUSTOMER", "ADMIN", "DELIVERY_PARTNER", "MANUFACTURER")
                 .requestMatchers(HttpMethod.POST, "/api/users/me/orders").hasRole("CUSTOMER")
                 .requestMatchers(HttpMethod.PATCH, "/api/users/me/orders/{orderId}/status").hasRole("CUSTOMER")
                 .requestMatchers(HttpMethod.GET, "/api/users/customers", "/api/users", "/api/users/{id}", "/api/users/email/{email}").hasRole("ADMIN")

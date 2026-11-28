@@ -26,8 +26,8 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.POST, "/api/manufacturers").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.PUT, "/api/manufacturers/{id}").hasRole("ADMIN")
                 .requestMatchers(HttpMethod.DELETE, "/api/manufacturers/{id}").hasRole("ADMIN")
-                .requestMatchers("/api/manufacturers/me/**").hasRole("MANUFACTURER")
-                .requestMatchers("/api/manufacturers/{id}/medicines/**").hasRole("ADMIN")
+                .requestMatchers("/api/manufacturers/me", "/api/manufacturers/me/**").hasRole("MANUFACTURER")
+                .requestMatchers("/api/manufacturers/{id}/medicines", "/api/manufacturers/{id}/medicines/**").hasRole("ADMIN")
                 .anyRequest().authenticated())
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();
